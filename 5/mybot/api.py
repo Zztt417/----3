@@ -129,6 +129,7 @@ class AgentRuntime:
     max_steps: int = 10
     memory_enabled: bool = False
     long_term_enabled: bool = False
+    restricted: bool = False
     hotspots_enabled: bool = False
     hotspot_ttl_minutes: int = 30
     data_dir: str = ""
@@ -278,6 +279,14 @@ def build_runtime() -> AgentRuntime:
             memory=runtime.short_term,
             long_term=runtime.long_term,
         )
+        if _env_flag("MYBOT_RESTRICTED", False):
+            blocked = [n for n in ("run_shell", "write_file") if n in registry.tool_names]
+            for name in blocked:
+                registry.unregister(name)
+            runtime.restricted = True
+            runtime.warnings.append(
+                "受限模式已启用：已禁用工具 " + ("、".join(blocked) if blocked else "（无需禁用）")
+            )
         runtime.tool_names = registry.tool_names
     except Exception as exc:
         runtime.startup_error = f"Agent 初始化失败：{exc}"
@@ -688,6 +697,7 @@ def status(request: Request) -> dict[str, Any]:
         "memory_enabled": runtime.memory_enabled,
         "long_term_enabled": runtime.long_term_enabled,
         "hotspots_enabled": runtime.hotspots_enabled,
+        "restricted": runtime.restricted,
         "hotspot_ttl_minutes": runtime.hotspot_ttl_minutes,
         "data_dir": runtime.data_dir,
         "model_dir": runtime.model_dir,

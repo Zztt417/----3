@@ -980,3 +980,44 @@ FastAPI 默认只监听：
 - [ui/README.md](ui/README.md)：前端开发说明
 - [samples/README.md](samples/README.md)：PDF 测试样本说明
 - [models/README.md](models/README.md)：本地嵌入模型说明
+---
+
+## 十七、Beta 冲刺新增
+
+### 17.1 受限模式（只读演示）
+
+设置 `MYBOT_RESTRICTED=1` 启动后，高风险工具（`run_shell`、`write_file`）不会注册：
+
+```powershell
+$env:MYBOT_RESTRICTED = "1"
+python api_server.py
+```
+
+`/api/status` 的 `restricted` 字段会变成 `true`，`tools` 只列当前真正可用的工具。用途：把应用放到受限环境演示时，模型无法读写任意路径。
+
+> 尚未实现：公网访问口令（目前只监听本机）。公网部署前必须补充鉴权。
+
+### 17.2 回归检查
+
+把 Alpha 阶段的手工抽查固化成脚本，一条命令跑完 10 项：
+
+```powershell
+python scripts/regression.py
+python scripts/regression.py --skip-llm
+```
+
+输出终端表格并写入 `regression-result.json`。状态口径：
+
+| 状态 | 含义 |
+| --- | --- |
+| PASS | 本次运行验证通过 |
+| FAIL | 预期不符，属于缺陷 |
+| BLOCKED | 依赖外部条件（如上游不可达），本次无法判定 |
+| SKIP | 显式跳过 |
+
+检查项：health、status、restricted、settings、skills、mcp、hotspots、chat、stream、memory_isolation。
+
+### 17.3 提示词修正
+
+- 会话内问题（"我之前说过什么"）当前会话查不到时，直接说明，不得翻磁盘文件或其他会话来猜答案。
+- 系统提示不再枚举固定工具清单，改为"以本轮下发的工具为准"，与受限模式保持一致。

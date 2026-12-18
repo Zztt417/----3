@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-18T19:50:09",
+  "base": "http://127.0.0.1:8000",
+  "counts": {
+    "PASS": 10
+  },
+  "cases": [
+    {
+      "name": "health",
+      "status": "PASS",
+      "detail": "服务存活",
+      "seconds": 0.04
+    },
+    {
+      "name": "status",
+      "status": "PASS",
+      "detail": "模型=deepseek-chat 工具=8 受限=False",
+      "seconds": 0.02
+    },
+    {
+      "name": "restricted",
+      "status": "PASS",
+      "detail": "restricted=False tools=['memory_save', 'memory_search_other_sessions', 'pdf_parse', 'read_file', 'run_shell', 'web_fetch', 'web_search', 'write_file']",
+      "seconds": 0.02
+    },
+    {
+      "name": "settings",
+      "status": "PASS",
+      "detail": "api_key_configured=True",
+      "seconds": 0.0
+    },
+    {
+      "name": "skills",
+      "status": "PASS",
+      "detail": "已装 0 个",
+      "seconds": 0.01
+    },
+    {
+      "name": "mcp",
+      "status": "PASS",
+      "detail": "服务 0 个",
+      "seconds": 0.02
+    },
+    {
+      "name": "hotspots",
+      "status": "PASS",
+      "detail": "平台 4 个 / 条目 24 条",
+      "seconds": 0.02
+    },
+    {
+      "name": "chat",
+      "status": "PASS",
+      "detail": "回答了依赖名（含 openai、fastapi）",
+      "seconds": 1.27
+    },
+    {
+      "name": "stream",
+      "status": "PASS",
+      "detail": "事件类型=['done', 'status', 'token'] token 片段=55",
+      "seconds": 2.25
+    },
+    {
+      "name": "memory_isolation",
+      "status": "PASS",
+      "detail": "B 未读到 A 的标记：当前会话里没有关于「回归标记」的任何信息，我这边查不到。\n\n各会话的记忆默认相互隔离，如果你之前",
+      "seconds": 1.94
+    }
+  ]
+}
