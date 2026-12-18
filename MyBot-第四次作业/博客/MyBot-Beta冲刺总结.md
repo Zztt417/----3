@@ -93,7 +93,34 @@ MYBOT_RESTRICTED=1  python api_server.py
 
 需要说明边界：**这只是本机开关，不是公网部署**。没有口令、没有容器、没有只读挂载；`read_file` 仍能读本机文件。公网实例仍未做。
 
-## 五、验证记录
+## 五、演示
+
+演示视频（3 分钟，1920×1080，**无配音**、字幕已烧录）：
+
+- 仓库内：`MyBot-第四次作业/演示/MyBot-演示-v1.mp4`
+- 在线：[GitHub 下载/播放](https://github.com/Zztt417/----3/blob/main/MyBot-第四次作业/演示/MyBot-演示-v1.mp4)
+
+视频里的界面全部来自本机真实运行，不是设计稿：
+
+**热点面板**（四平台实时抓取、AI 分级 + 一句理由）
+
+![热点面板](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-01-hotspots.png)
+
+**对话与工具调用**（问“列出 requirements 的依赖”，模型自己决定调用读文件工具）
+
+![对话页](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-02-chat.png)
+
+**记忆隔离**（B 会话问“我的论文主题是什么”，回答“这个会话里，你没提过”）
+
+![记忆隔离](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-07-memory-b.png)
+
+**设置三页**（模型 API / Skills / MCP）
+
+![设置页](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-03-settings-api.png)
+
+> 说明：视频暂无配音，因为本机无法稳定调用豆包语音合成（火山引擎控制台未开通语音合成服务）；画面、字幕、节奏可先用，旁白待语音服务开通后补录。
+
+## 六、验证记录
 
 **普通实例**（`http://127.0.0.1:8000`，12 月 18 日）：
 
@@ -117,7 +144,7 @@ MYBOT_RESTRICTED=1  python api_server.py
 
 耗时：整套约 20 秒（模型调用 3 项占大头）；`--skip-llm` 约 10 秒。
 
-## 六、仍然没做到的
+## 七、仍然没做到的
 
 1. **没有口令鉴权**：现在只能监听本机。公网前必须加访问口令，且要区分“能看”和“能改设置”。
 2. **没有容器**：受限模式是进程内过滤，不是沙箱。真正隔离需要容器 + 只读挂载 + 禁网络白名单。
@@ -127,7 +154,7 @@ MYBOT_RESTRICTED=1  python api_server.py
 6. **Skills / MCP 没测多实例**：本机 0 个 Skills、0 个 MCP 服务，装多个之后的回归还没做。
 7. **前端这轮没动**：改的都是后端与提示词，`ui/dist` 与源码一致，无需重建。
 
-## 七、协作与贡献
+## 八、协作与贡献
 
 | 成员 | 本轮承担 | 工作量比例 |
 | --- | --- | --- |
@@ -135,7 +162,7 @@ MYBOT_RESTRICTED=1  python api_server.py
 | 陈梓铤 | 需求边界核对、遗留问题整理、文档与博客、Alpha/Beta 对照 | 50% |
 | 合计 | — | **100%** |
 
-## 八、下一步（12 月 25 日前）
+## 九、下一步（12 月 25 日前）
 
 1. 访问口令 + 容器化的受限实例，给出一个只读演示地址；
 2. 把 `scripts/regression.py` 接进 GitHub Actions，PR 自动跑；
@@ -149,4 +176,4 @@ MYBOT_RESTRICTED=1  python api_server.py
 - [回归脚本](https://github.com/Zztt417/----3/blob/main/5/scripts/regression.py)
 - [Alpha 冲刺总结](【Alpha 博客链接】)
 - [原型在线预览](https://zzzky996.github.io/mybot-proto/)
-- [演示视频（3 分钟）](【视频链接】)
+- [演示视频（3 分钟）](https://github.com/Zztt417/----3/blob/main/MyBot-第四次作业/演示/MyBot-演示-v1.mp4)
