@@ -104,19 +104,19 @@ MYBOT_RESTRICTED=1  python api_server.py
 
 **热点面板**（四平台实时抓取、AI 分级 + 一句理由）
 
-![热点面板](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-01-hotspots.png)
+![热点面板](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-01-hotspots.png)
 
 **对话与工具调用**（问“列出 requirements 的依赖”，模型自己决定调用读文件工具）
 
-![对话页](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-02-chat.png)
+![对话页](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-02-chat.png)
 
 **记忆隔离**（B 会话问“我的论文主题是什么”，回答“这个会话里，你没提过”）
 
-![记忆隔离](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-07-memory-b.png)
+![记忆隔离](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-07-memory-b.png)
 
 **设置三页**（模型 API / Skills / MCP）
 
-![设置页](https://cdn.jsdelivr.net/gh/Zztt417/----3@main/MyBot-第四次作业/演示/images/ui-03-settings-api.png)
+![设置页](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-03-settings-api.png)
 
 > 说明：视频暂无配音，因为本机无法稳定调用豆包语音合成（火山引擎控制台未开通语音合成服务）；画面、字幕、节奏可先用，旁白待语音服务开通后补录。
 
