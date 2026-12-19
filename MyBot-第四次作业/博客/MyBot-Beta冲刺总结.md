@@ -100,23 +100,39 @@ MYBOT_RESTRICTED=1  python api_server.py
 - 仓库内：`MyBot-第四次作业/演示/MyBot-演示-v1.mp4`
 - 在线：[GitHub 下载/播放](https://github.com/Zztt417/----3/blob/main/MyBot-第四次作业/演示/MyBot-演示-v1.mp4)
 
-视频里的界面全部来自本机真实运行，不是设计稿：
+下面是按操作顺序排的图片演示（共 7 步）。顶部黑条是说明文字，不是界面本身；截图全部来自本机真实运行。
 
-**热点面板**（四平台实时抓取、AI 分级 + 一句理由）
+**整段动图**（约 0.6 MB，循环播放）：
 
-![热点面板](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-01-hotspots.png)
+![演示动图](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/MyBot-演示-动图.gif)
 
-**对话与工具调用**（问“列出 requirements 的依赖”，模型自己决定调用读文件工具）
+**1 · 热点首页** —— 四平台实时抓取，AI 分级 S/A/B 并给一句理由；看中哪条可一键转成选题。
 
-![对话页](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-02-chat.png)
+![热点首页](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-01.png)
 
-**记忆隔离**（B 会话问“我的论文主题是什么”，回答“这个会话里，你没提过”）
+**2 · 对话：自己决定调用工具** —— 问“列出 requirements 的依赖”，模型调用读文件工具，读完再总结成 9 条回答。
 
-![记忆隔离](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-07-memory-b.png)
+![对话：自己决定调用工具](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-02.png)
 
-**设置三页**（模型 API / Skills / MCP）
+**3 · 会话 A：记忆已写入** —— 在 A 会话说“我的论文主题是联邦学习，指导老师姓陈”，记为 1 条记忆。
 
-![设置页](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/ui-03-settings-api.png)
+![会话 A：记忆已写入](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-03.png)
+
+**4 · 会话 B：查不到** —— 新建会话问同一件事，回答“这个会话里，你没提过”——检索强制带 session_id。
+
+![会话 B：查不到](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-04.png)
+
+**5 · 设置 · 模型 API** —— 换服务商与模型；Key 只存本机，界面只显示后四位。
+
+![设置 · 模型 API](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-05.png)
+
+**6 · 设置 · Skills** —— 按需安装、按需启用，只在相关时才注入，不常驻上下文。
+
+![设置 · Skills](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-06.png)
+
+**7 · 设置 · MCP** —— 搜索 Registry、安装启停；工具按“服务名__工具名”命名防重名。
+
+![设置 · MCP](https://raw.githubusercontent.com/Zztt417/----3/main/MyBot-第四次作业/演示/images/step-07.png)
 
 > 说明：视频暂无配音，因为本机无法稳定调用豆包语音合成（火山引擎控制台未开通语音合成服务）；画面、字幕、节奏可先用，旁白待语音服务开通后补录。
 
